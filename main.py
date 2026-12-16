@@ -1,8 +1,10 @@
-import conexion 
-import funcoes
+import database.conexion 
+import services.funcoes
+import models.pessoa
 import os
-fun = funcoes
-con = conexion.Conexion()
+fun = services.funcoes()
+con = database.conexion.Conexion()
+pessoa = models.pessoa('','','',con)
 con.criar_banco()
 while True:
     fun.limpa_terminal()
@@ -64,11 +66,10 @@ while True:
                         print(f"Novo nome: {nome}")
                         print(f"Novo peso: {peso}")
                         print(f"Novo altura: {altura}")
-                        choice = input("Serao esses dados para editar o cadastro:(s/n)").strip()
-                        escolhas = ['s','S','Sim','SIM','sim','sIm','siM']
+                        choice = input("Serao esses dados para editar o cadastro:(s/n)").strip().lower()
+                        escolhas = ['s','sim','si']
                         if choice in escolhas:
                             break
-                
                     if(con.atualizar(atualiza,nome,altura,peso)):
                         print("Atualizado com sucesso")
                         input("Pressione ENTER....  ")
