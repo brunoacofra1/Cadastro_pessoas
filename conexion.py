@@ -127,11 +127,14 @@ class Conexion:
             input('Pressione ENTER')
             return False
         
-    def atualizar(self,cod):
+    def atualizar(self,cod,nome,altura,peso):
         self.verifica_codigo(cod)
         try:
             with self.conn.cursor() as cursor:
-                sql = "UPDATE SET "
+                sql = "UPDATE cadastros SET cad_nome = %s, cad_altura = %s, cad_peso = %s WHERE cad_codigo = %s"
+                cursor.execute(sql,(nome,altura,peso,cod))
+                self.conn.commit()
+                return True
         except pymysql.Error as e:
             print(f'[Erro] não foi possivel,{e}')
             input('Pressione ENTER')

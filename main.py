@@ -50,16 +50,26 @@ while True:
                 atualiza = fun.formatar_numero(atualiza)
                 pessoa = con.ver_pessoa(atualiza)
                 if not atualiza == None:
-                    print(f"Nome antigo = {pessoa['cad_nome']}")
-                    nome = input("Digite um nome: ").strip()
-                    nome = fun.verifica_nome(nome)
-                    print(f"Peso antigo = {pessoa['cad_peso']}")
-                    peso = input("Digite o peso: ").strip()
-                    peso = fun.verifica_peso(peso)
-                    print(f"Altura antiga = {pessoa['cad_altura']}")
-                    altura = input("Digite a altura: ").strip()
-                    altura = fun.verifica_altura(altura)
-                    if(con.atualizar(atualiza)):
+                    while True:
+                        print(f"Nome antigo = {pessoa['cad_nome']}")
+                        nome = input("Digite um nome: ").strip()
+                        nome = fun.verifica_nome(nome)
+                        print(f"Peso antigo = {pessoa['cad_peso']}")
+                        peso = input("Digite o peso: ").strip()
+                        peso = fun.verifica_peso(peso)
+                        print(f"Altura antiga = {pessoa['cad_altura']}")
+                        altura = input("Digite a altura: ").strip()
+                        altura = fun.verifica_altura(altura)
+
+                        print(f"Novo nome: {nome}")
+                        print(f"Novo peso: {peso}")
+                        print(f"Novo altura: {altura}")
+                        choice = input("Serao esses dados para editar o cadastro:(s/n)").strip()
+                        escolhas = ['s','S','Sim','SIM','sim','sIm','siM']
+                        if choice in escolhas:
+                            break
+                
+                    if(con.atualizar(atualiza,nome,altura,peso)):
                         print("Atualizado com sucesso")
                         input("Pressione ENTER....  ")
             elif acao == 2:
