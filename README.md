@@ -54,3 +54,9 @@ CadastroPessoas/
 ## Objetivo
 
 Este projeto faz parte da minha jornada de aprendizado em desenvolvimento Back-end com Python, buscando aprimorar meus conhecimentos em POO, banco de dados e organização de código.
+
+## Ferramentas
+
+- Visual Studio Code
+- Wampserver
+- MySQL Workbench
