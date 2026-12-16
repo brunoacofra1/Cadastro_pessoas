@@ -48,7 +48,17 @@ while True:
                 print("Digite qual o codigo do cadastro:")
                 atualiza = input().strip() 
                 atualiza = fun.formatar_numero(atualiza)
+                pessoa = con.ver_pessoa(atualiza)
                 if not atualiza == None:
+                    print(f"Nome antigo = {pessoa['cad_nome']}")
+                    nome = input("Digite um nome: ").strip()
+                    nome = fun.verifica_nome(nome)
+                    print(f"Peso antigo = {pessoa['cad_peso']}")
+                    peso = input("Digite o peso: ").strip()
+                    peso = fun.verifica_peso(peso)
+                    print(f"Altura antiga = {pessoa['cad_altura']}")
+                    altura = input("Digite a altura: ").strip()
+                    altura = fun.verifica_altura(altura)
                     if(con.atualizar(atualiza)):
                         print("Atualizado com sucesso")
                         input("Pressione ENTER....  ")

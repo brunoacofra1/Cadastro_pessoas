@@ -98,6 +98,15 @@ class Conexion:
             print(f"[Erro ] não foi possivel, {e}")
             return None
 
+    def ver_pessoa(self,cod):
+        try:
+            with self.conn.cursor(pymysql.cursors.DictCursor) as cursor:
+                sql = "SELECT * FROM cadastros WHERE cad_codigo = %s"
+                cursor.execute(sql,(cod)) 
+                resultado = cursor.fetchone()
+                return resultado
+        except pymysql.Error as e:
+            print(f"[Erro] erro {e}")
     def verifica_codigo(self,cod):
         last = self.ultimo_codigo()
         if cod >last:
