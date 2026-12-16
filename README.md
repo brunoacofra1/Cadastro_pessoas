@@ -3,6 +3,7 @@ Projeto realizado com python e mysql apenas com uma forma de expansão de conhec
 
 Estrutura do projeto
 
+```text
 CadastroPessoas/
 │
 ├── main.py
@@ -17,3 +18,4 @@ CadastroPessoas/
 │   ├── validacoes.py
 │
 └── requirements.txt
+```
