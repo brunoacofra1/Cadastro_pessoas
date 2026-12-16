@@ -1,8 +1,8 @@
-<b>CadastroPessoas</b> 🐍
+# **CadastroPessoas** 🐍
 
 Projeto desenvolvido em Python com o objetivo de praticar programação orientada a objetos (POO), integração com banco de dados MySQL e operações CRUD.
 
-• <b>Tecnologias utilizadas</b>
+  ## Tecnologias utilizadas
 
 Python: linguagem utilizada no desenvolvimento.
 
@@ -10,7 +10,7 @@ PyMySQL: biblioteca responsável pela comunicação entre Python e MySQL.
 
 MySQL: banco de dados utilizado para armazenar os cadastros.
 
-• <b>Funcionalidades</b>
+ ## Funcionalidades
 
 Cadastro de pessoas.
 
@@ -24,7 +24,7 @@ Exclusão de registros.
 
 Validação de dados informados pelo usuário.
 
-• <b>Conceitos praticados</b>
+ ## Conceitos praticados
 
 Programação Orientada a Objetos (POO).
 
@@ -40,7 +40,7 @@ Tratamento de exceções.
 
 Operações CRUD (Create, Read, Update e Delete).
 
-• <b>Estrutura do projeto</b>
+ ## Estrutura do projeto
 ```text
 CadastroPessoas/
 ├── main.py
@@ -51,6 +51,6 @@ CadastroPessoas/
 └── services/
     └── funcoes.py
 ``` 
-• <b>Objetivo</b>
+## Objetivo
 
 Este projeto faz parte da minha jornada de aprendizado em desenvolvimento Back-end com Python, buscando aprimorar meus conhecimentos em POO, banco de dados e organização de código.
