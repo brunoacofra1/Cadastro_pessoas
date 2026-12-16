@@ -41,7 +41,7 @@ Tratamento de exceções.
 Operações CRUD (Create, Read, Update e Delete).
 
 • Estrutura do projeto
-´´´text
+```text
 CadastroPessoas/
 ├── main.py
 ├── database/
@@ -50,7 +50,7 @@ CadastroPessoas/
 │   └── pessoa.py
 └── services/
     └── funcoes.py
-´´´ 
+``` 
 • Objetivo
 
 Este projeto faz parte da minha jornada de aprendizado em desenvolvimento Back-end com Python, buscando aprimorar meus conhecimentos em POO, banco de dados e organização de código.
