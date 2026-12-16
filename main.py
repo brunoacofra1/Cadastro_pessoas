@@ -2,7 +2,7 @@ from database.conexion  import Conexion
 from services import funcoes
 from models.pessoa import Pessoa
 fun = funcoes
-con = Conexion()
+con = Conexion
 pessoa = Pessoa('','','',con)
 con.criar_banco()
 while True:
