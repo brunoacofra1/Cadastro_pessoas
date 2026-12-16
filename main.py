@@ -1,10 +1,9 @@
-import database.conexion 
-import services.funcoes
-import models.pessoa
-import os
-fun = services.funcoes()
-con = database.conexion.Conexion()
-pessoa = models.pessoa('','','',con)
+from database.conexion  import Conexion
+from services import funcoes
+from models.pessoa import Pessoa
+fun = funcoes
+con = Conexion()
+pessoa = Pessoa('','','',con)
 con.criar_banco()
 while True:
     fun.limpa_terminal()
@@ -27,14 +26,15 @@ while True:
         peso = fun.verifica_peso(peso)
         altura = input("Digite a altura: ").strip()
         altura = fun.verifica_altura(altura)
-        con.cadastrar_pessoas(nome,peso,altura)
+        nova_pessoa = Pessoa(nome,peso,altura,con)
+        nova_pessoa.cadastrar_pessoas()
     elif escolha == 2:
         while True:
             fun.limpa_terminal()
             print("/------------------Cadastros------------------------")
             print("")
             print(f"| {'CODIGO':^8} | {'NOME':^13} | {'ALTURA':^8} | {'PESO':^8} |")
-            con.ver_pessoas()
+            pessoa.ver_pessoas()
             print("")
             print("---------------------------------------------------/")
             print("1 - Editar cadastro")
@@ -50,16 +50,16 @@ while True:
                 print("Digite qual o codigo do cadastro:")
                 atualiza = input().strip() 
                 atualiza = fun.formatar_numero(atualiza)
-                pessoa = con.ver_pessoa(atualiza)
+                pessoas = pessoa.ver_pessoa(atualiza)
                 if not atualiza == None:
                     while True:
-                        print(f"Nome antigo = {pessoa['cad_nome']}")
+                        print(f"Nome antigo = {pessoas['cad_nome']}")
                         nome = input("Digite um nome: ").strip()
                         nome = fun.verifica_nome(nome)
-                        print(f"Peso antigo = {pessoa['cad_peso']}")
+                        print(f"Peso antigo = {pessoas['cad_peso']}")
                         peso = input("Digite o peso: ").strip()
                         peso = fun.verifica_peso(peso)
-                        print(f"Altura antiga = {pessoa['cad_altura']}")
+                        print(f"Altura antiga = {pessoas['cad_altura']}")
                         altura = input("Digite a altura: ").strip()
                         altura = fun.verifica_altura(altura)
 
@@ -70,7 +70,7 @@ while True:
                         escolhas = ['s','sim','si']
                         if choice in escolhas:
                             break
-                    if(con.atualizar(atualiza,nome,altura,peso)):
+                    if(pessoa.atualizar(atualiza,nome,altura,peso)):
                         print("Atualizado com sucesso")
                         input("Pressione ENTER....  ")
             elif acao == 2:
@@ -81,7 +81,7 @@ while True:
                 delecao = input().strip()
                 delecao = fun.formatar_numero(delecao)
                 if not delecao == None:
-                    if(con.exclusao(delecao)):
+                    if(pessoa.exclusao(delecao)):
                         print("Exclusão realizada com sucesso")
                         input("Pressione ENTER...    ")
             elif acao == 3:
